@@ -1,0 +1,238 @@
+/* ============================================================
+   Add these rules to your existing style.css
+   (or create style.css if you don't have one yet)
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+/* HEADER */
+.header {
+    margin: 0;
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 4px 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.logo a {
+    text-decoration: none;
+    font-size: 28px;
+    color: #000;
+}
+.nav-categories ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+.nav-categories li { position: relative; }
+.nav-categories a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    font-size: 14px;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+}
+.nav-categories a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background-color: #d63384;
+    transition: width 0.3s ease;
+}
+.nav-categories a:hover::after { width: 100%; }
+.nav-categories a:hover { color: #d63384; }
+
+.header-links { display: flex; align-items: center; gap: 15px; }
+.header-links a { text-decoration: none; color: #222; font-weight: 500; font-size: 14px; transition: color 0.3s; }
+.header-links a:hover { color: #d63384; }
+.header-links img { width: 25px; height: 25px; object-fit: cover; transition: transform 0.3s; }
+.header-links img:hover { transform: scale(1.1); }
+
+/* ============ LOGIN / SIGNUP PAGE ============ */
+.login-wrapper {
+    display: flex;
+    min-height: calc(100vh - 130px);
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.image-section {
+    flex: 1;
+    overflow: hidden;
+}
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.form-container {
+    flex: 1;
+    padding: 50px 40px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-container h2 {
+    font-size: 26px;
+    margin-bottom: 24px;
+    color: #1a1a1a;
+}
+
+.form-container label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+    margin-top: 14px;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.form-container input:focus { border-color: #d63384; }
+
+.form-container button[type="submit"] {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    background: #d63384;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.form-container button[type="submit"]:hover { background: #b02870; }
+
+.form-container .text {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+}
+.form-container .text a {
+    color: #d63384;
+    text-decoration: none;
+    font-weight: 600;
+}
+.form-container .text a:hover { text-decoration: underline; }
+
+/* ============ ERROR MESSAGE ============ */
+.error-msg {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5b7b1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+    background-color: #fff;
+    color: #111;
+    padding: 50px 20px 20px;
+    font-family: Arial, sans-serif;
+    border-top: 2px solid #ddd;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+}
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+.footer-box h3 {
+    margin-bottom: 15px;
+    color: #111;
+    font-size: 17px;
+    font-weight: 600;
+}
+.footer-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    color: #333;
+}
+.brand-logo {
+    text-decoration: none;
+    font-size: 28px;
+    color: #000;
+    letter-spacing: 2px;
+    font-weight: normal;
+}
+.footer-bottom {
+    border-top: 1px solid #eee;
+    margin-top: 40px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+.footer::before {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: #111;
+    margin: 0 auto 30px;
+    border-radius: 5px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 700px) {
+    .login-wrapper {
+        flex-direction: column;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .image-section { max-height: 200px; }
+    .form-container { padding: 30px 20px; }
+}

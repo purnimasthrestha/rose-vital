@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ROSE VITAL</title>
+    <link rel="icon" type="image/jpg" href="image/logo1.jpg">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-container">
+    <div class="logo"><a href="index.html">ROSE VITAL</a></div>
+    <nav class="nav-categories">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="makeup.html">Makeup</a></li>
+        <li><a href="skincare.html">Skincare</a></li>
+        <li><a href="hair.html">Hair</a></li>
+        <li><a href="suncare.html">Suncare</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a id="userDashboardLink" href="dashboard.html" style="display:none;">Dashboard</a></li>
+      </ul>
+    </nav>
+    <div class="header-links">
+      <a href="login.html"><img src="image/login.jpg" alt="login" width="25"></a>
+      <a href="cart.html"><img src="image/cart.jpg" alt="cart" width="25"></a>
+    </div>
+  </div>
+</header>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-container">
+
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-brand">Admin Panel</div>
+    <p class="sidebar-email" id="adminEmail">—</p>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link active" data-section="overview">📊 Overview</a>
+      <a href="#" class="sidebar-link" data-section="products">📦 Products</a>
+      <a href="#" class="sidebar-link" data-section="orders">🧾 Orders</a>
+    </nav>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- ===== OVERVIEW SECTION ===== -->
+    <section id="section-overview" class="dash-section">
+      <h1>Welcome back 👋</h1>
+      <p class="sub-text">Manage your store from here.</p>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <span class="stat-label">Total Products</span>
+          <span class="stat-value" id="statProducts">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Categories</span>
+          <span class="stat-value">4</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Account Status</span>
+          <span class="stat-value green">Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <section id="section-products" class="dash-section" style="display:none;">
+      <div class="section-header">
+        <h1>Products</h1>
+        <button class="btn-primary" id="openAddModal">+ Add Product</button>
+      </div>
+
+
+      <!-- ===== ORDERS SECTION ===== -->
+<section id="section-orders" class="dash-section" style="display:none;">
+  <div class="section-header">
+    <h1>Customer Orders</h1>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Total (Rs.)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="ordersTableBody">
+        <!-- Filled by JS -->
+      </tbody>
+    </table>
+
+    <p id="noOrdersMsg"
+       style="display:none; text-align:center; padding:20px; color:#888;">
+       No orders yet.
+    </p>
+  </div>
+</section>
+
+      <!-- Search & Filter -->
+      <div class="table-controls">
+        <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+        <select id="filterCategory" class="filter-select">
+          <option value="all">All Categories</option>
+          <option value="makeup">Makeup</option>
+          <option value="skincare">Skincare</option>
+          <option value="hair">Hair</option>
+          <option value="suncare">Suncare</option>
+        </select>
+      </div>
+
+      <!-- Products Table -->
+      <div class="table-wrapper">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price (Rs.)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody">
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+        <p id="noProductsMsg" style="display:none; text-align:center; padding:20px; color:#888;">No products found.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== ADD / EDIT PRODUCT MODAL ===== -->
+<div id="productModal" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Add Product</h2>
+      <button class="modal-close" id="closeModal">✕</button>
+    </div>
+    <form id="productForm" class="modal-form">
+      <input type="hidden" id="productId">
+
+      <label>Product Name *</label>
+      <input type="text" id="productName" placeholder="e.g. HERA Sensual Tinted" required>
+
+      <label>Category *</label>
+      <select id="productCategory" required>
+        <option value="">Select category</option>
+        <option value="makeup">Makeup</option>
+        <option value="skincare">Skincare</option>
+        <option value="hair">Hair</option>
+        <option value="suncare">Suncare</option>
+      </select>
+
+      <label>Price (Rs.) *</label>
+      <input type="number" id="productPrice" placeholder="e.g. 3500" min="0" required>
+
+      <label>Image filename</label>
+      <input type="text" id="productImage" placeholder="e.g. product1.jpg">
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelModal">Cancel</button>
+        <button type="submit" class="btn-primary" id="saveProductBtn">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div id="deleteModal" class="modal-overlay" style="display:none;">
+  <div class="modal modal-sm">
+    <h2>Delete Product?</h2>
+    <p style="margin:12px 0 24px; color:#666;">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelDelete">Cancel</button>
+      <button class="btn-danger" id="confirmDelete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+// =============================================================
+//  DASHBOARD LOGIC
+//  All localStorage calls are marked TODO for backend swap
+// =============================================================
+
+// ---------- Auth guard ----------
+document.addEventListener("DOMContentLoaded", () => {
+  const user = getLoggedInUser();
+
+  if (!user || user.role !== "user") {
+    // Not logged in or not an admin — redirect
+    window.location.href = "login.html";
+    return;
+  }
+
+  document.getElementById("adminEmail").textContent = user.email;
+
+  document.getElementById("logoutBtn").onclick = () => {
+    logoutUser();
+    window.location.href = "index.html";
+  };
+
+  loadProducts();
+  updateStats();
+});
+
+// ---------- Sidebar navigation ----------
+document.querySelectorAll(".sidebar-link").forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const target = link.dataset.section;
+
+    document.querySelectorAll(".sidebar-link").forEach(l => l.classList.remove("active"));
+    link.classList.add("active");
+
+    document.querySelectorAll(".dash-section").forEach(s => s.style.display = "none");
+    document.getElementById("section-" + target).style.display = "block";
+
+    if (target === "orders") {
+      loadOrders();
+    }
+  });
+});
+
+// =============================================================
+//  PRODUCT CRUD
+// =============================================================
+
+function getProducts() {
+  // TODO: replace with  GET /api/products
+  return JSON.parse(localStorage.getItem("rv_products")) || [];
+}
+
+function saveProducts(products) {
+  // TODO: remove — data will live on the server
+  localStorage.setItem("rv_products", JSON.stringify(products));
+}
+
+function generateId() {
+  return "prod_" + Date.now();
+}
+
+// ---------- Read / Render table ----------
+function loadProducts(searchTerm = "", category = "all") {
+  let products = getProducts();
+
+  // Filter
+  if (category !== "all") {
+    products = products.filter(p => p.category === category);
+  }
+  if (searchTerm.trim()) {
+    const term = searchTerm.toLowerCase();
+    products = products.filter(p => p.name.toLowerCase().includes(term));
+  }
+
+  const tbody = document.getElementById("productTableBody");
+  const noMsg = document.getElementById("noProductsMsg");
+  tbody.innerHTML = "";
+
+  if (products.length === 0) {
+    noMsg.style.display = "block";
+    return;
+  }
+  noMsg.style.display = "none";
+
+  products.forEach(p => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="id-cell">${p.id}</td>
+      <td>${p.name}</td>
+      <td><span class="badge badge-${p.category}">${p.category}</span></td>
+      <td>Rs. ${Number(p.price).toLocaleString()}</td>
+      <td class="action-cell">
+        <button class="btn-edit" onclick="openEditModal('${p.id}')">Edit</button>
+        <button class="btn-delete" onclick="openDeleteModal('${p.id}')">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateStats() {
+  const products = getProducts();
+  document.getElementById("statProducts").textContent = products.length;
+}
+
+// =============================================================
+//  ORDERS SECTION
+// =============================================================
+
+function getOrders() {
+  // TODO: replace with GET /api/orders
+  return JSON.parse(localStorage.getItem("rv_orders")) || [];
+}
+
+function loadOrders() {
+  const orders = getOrders();
+  const tbody  = document.getElementById("ordersTableBody");
+  const noMsg  = document.getElementById("noOrdersMsg");
+
+  if (!tbody) return; // prevents error if section not loaded
+
+  tbody.innerHTML = "";
+
+  if (orders.length === 0) {
+    noMsg.style.display = "block";
+    return;
+  }
+
+  noMsg.style.display = "none";
+
+  orders.forEach(order => {
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td class="id-cell">${order.id}</td>
+      <td>${order.customerEmail}</td>
+      <td>Rs. ${Number(order.total).toLocaleString()}</td>
+      <td>
+        <span class="badge badge-${order.status}">
+          ${order.status}
+        </span>
+      </td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+
+
+// ---------- Search & Filter listeners ----------
+document.getElementById("searchInput").addEventListener("input", () => {
+  loadProducts(
+    document.getElementById("searchInput").value,
+    document.getElementById("filterCategory").value
+  );
+});
+
+document.getElementById("filterCategory").addEventListener("change", () => {
+  loadProducts(
+    document.getElementById("searchInput").value,
+    document.getElementById("filterCategory").value
+  );
+});
+
+// =============================================================
+//  ADD PRODUCT MODAL
+// =============================================================
+
+document.getElementById("openAddModal").onclick = () => {
+  document.getElementById("modalTitle").textContent = "Add Product";
+  document.getElementById("productForm").reset();
+  document.getElementById("productId").value = "";
+  document.getElementById("saveProductBtn").textContent = "Save Product";
+  openModal("productModal");
+};
+
+document.getElementById("productForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const id       = document.getElementById("productId").value;
+  const name     = document.getElementById("productName").value.trim();
+  const category = document.getElementById("productCategory").value;
+  const price    = document.getElementById("productPrice").value;
+  const image    = document.getElementById("productImage").value.trim();
+
+  const products = getProducts();
+
+  if (id) {
+    // ---- UPDATE ----
+    // TODO: replace with  PUT /api/products/:id  { name, category, price, image }
+    const index = products.findIndex(p => p.id === id);
+    if (index !== -1) {
+      products[index] = { id, name, category, price: Number(price), image };
+      saveProducts(products);
+    }
+  } else {
+    // ---- CREATE ----
+    // TODO: replace with  POST /api/products  { name, category, price, image }
+    const newProduct = { id: generateId(), name, category, price: Number(price), image };
+    products.push(newProduct);
+    saveProducts(products);
+  }
+
+  closeModal("productModal");
+  loadProducts();
+  updateStats();
+});
+
+// =============================================================
+//  EDIT PRODUCT
+// =============================================================
+
+function openEditModal(id) {
+  // TODO: replace with  GET /api/products/:id
+  const products = getProducts();
+  const product  = products.find(p => p.id === id);
+  if (!product) return;
+
+  document.getElementById("modalTitle").textContent = "Edit Product";
+  document.getElementById("productId").value        = product.id;
+  document.getElementById("productName").value      = product.name;
+  document.getElementById("productCategory").value  = product.category;
+  document.getElementById("productPrice").value     = product.price;
+  document.getElementById("productImage").value     = product.image || "";
+  document.getElementById("saveProductBtn").textContent = "Update Product";
+
+  openModal("productModal");
+}
+
+// =============================================================
+//  DELETE PRODUCT
+// =============================================================
+
+let pendingDeleteId = null;
+
+function openDeleteModal(id) {
+  pendingDeleteId = id;
+  openModal("deleteModal");
+}
+
+document.getElementById("confirmDelete").onclick = () => {
+  if (!pendingDeleteId) return;
+
+  // TODO: replace with  DELETE /api/products/:id
+  const products = getProducts().filter(p => p.id !== pendingDeleteId);
+  saveProducts(products);
+  pendingDeleteId = null;
+
+  closeModal("deleteModal");
+  loadProducts();
+  updateStats();
+};
+
+document.getElementById("cancelDelete").onclick = () => {
+  pendingDeleteId = null;
+  closeModal("deleteModal");
+};
+
+// =============================================================
+//  MODAL HELPERS
+// =============================================================
+
+function openModal(id)  { document.getElementById(id).style.display = "flex"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+document.getElementById("closeModal").onclick  = () => closeModal("productModal");
+document.getElementById("cancelModal").onclick = () => closeModal("productModal");
+
+// Close modals when clicking outside
+document.querySelectorAll(".modal-overlay").forEach(overlay => {
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) overlay.style.display = "none";
+  });
+});
+</script>
+
+</body>
+</html>
