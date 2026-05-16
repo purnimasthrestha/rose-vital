@@ -5,10 +5,13 @@
 // =============================================================
 
 // =============================================================
+//  ROLE REFERENCE:
+//    "admin"     = admin  (email ends in @rosevital.com)
+//    "customer" = regular customer
+// =============================================================
+
+// =============================================================
 //  USER STORE  (localStorage — replace with API calls later)
-//  Users are stored as an array under the key "rv_users"
-//  Each user: { email, password, role }
-//  role = "user" (admin/dashboard) | "customer"
 // =============================================================
 
 function getUsers() {
@@ -31,13 +34,12 @@ function registerUser(email, password) {
   // TODO: replace with POST /api/auth/register  { email, password }
   const users = getUsers();
 
-  // Check if email already exists
   if (users.find(u => u.email === email)) {
     return { success: false, message: "An account with this email already exists." };
   }
 
-  // Role: emails ending in @rosevital.com are admin/user
-  const role = email.endsWith("@rosevital.com") ? "user" : "customer";
+  // "user" = admin (rosevital.com email), "customer" = everyone else
+  const role = email.endsWith("@rosevital.com") ? "admin" : "customer";
   users.push({ email, password, role });
   saveUsers(users);
   return { success: true, role };
@@ -54,7 +56,6 @@ function getLoggedInUser() {
 
 function setLoggedInUser(user) {
   // TODO: remove — session will be managed by the server
-  // Store only safe fields (never store password in session)
   localStorage.setItem("loggedInUser", JSON.stringify({ email: user.email, role: user.role }));
 }
 
@@ -69,24 +70,22 @@ function logoutUser() {
 // =============================================================
 
 document.addEventListener("DOMContentLoaded", () => {
-  const loginLink = document.querySelector('.header-links a[href="login.html"]');
-  const dashboardLink = document.getElementById("dashboardLink");       // customer
-  const userDashboardLink = document.getElementById("userDashboardLink"); // admin/user
-  const user = getLoggedInUser();
+  const loginLink         = document.querySelector('.header-links a[href="login.html"]');
+  const dashboardLink     = document.getElementById("dashboardLink");       // customer
+  const userDashboardLink = document.getElementById("userDashboardLink");   // admin
+  const user              = getLoggedInUser();
 
   if (user) {
-    // Show the correct Dashboard link
     if (user.role === "customer" && dashboardLink) {
       dashboardLink.style.display = "inline-block";
-    } else if (user.role === "user" && userDashboardLink) {
+    } else if (user.role === "admin" && userDashboardLink) {
       userDashboardLink.style.display = "inline-block";
     }
 
-    // Swap Login icon → Logout text
     if (loginLink) {
-      loginLink.innerHTML = "Logout";
-      loginLink.href = "#";
-      loginLink.style.fontSize = "14px";
+      loginLink.innerHTML    = "Logout";
+      loginLink.href         = "#";
+      loginLink.style.fontSize   = "14px";
       loginLink.style.fontWeight = "500";
       loginLink.onclick = (e) => {
         e.preventDefault();
@@ -112,16 +111,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const password = document.getElementById("password").value;
     const errorDiv = document.getElementById("loginError");
 
-    // TODO: replace findUser() with:
-    //   const res = await fetch('/api/auth/login', { method:'POST', body: JSON.stringify({email,password}) });
-    //   const data = await res.json();
-    //   if (!res.ok) { showError(data.message); return; }
-    //   const user = data.user;
-
+    // TODO: replace with POST /api/auth/login
     const user = findUser(email, password);
 
     if (!user) {
-      errorDiv.textContent = "Incorrect email or password.";
+      errorDiv.textContent   = "Incorrect email or password.";
       errorDiv.style.display = "block";
       return;
     }
@@ -129,14 +123,13 @@ document.addEventListener("DOMContentLoaded", () => {
     errorDiv.style.display = "none";
     setLoggedInUser(user);
 
-    // Redirect logic
     const redirect = localStorage.getItem("redirectAfterLogin");
     localStorage.removeItem("redirectAfterLogin");
 
-    if (user.role === "user") {
-      window.location.href = "dashboard.html";
+    if (user.role === "admin") {
+      window.location.href = "dashboard.html";          // admin
     } else {
-      window.location.href = redirect || "customer-dashboard.html";
+      window.location.href = redirect || "customer-dashboard.html"; // customer
     }
   });
 });
@@ -157,28 +150,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const confirm  = document.getElementById("confirmPassword").value;
     const errorDiv = document.getElementById("signupError");
 
-    // Basic validation
     if (password.length < 6) {
-      errorDiv.textContent = "Password must be at least 6 characters.";
+      errorDiv.textContent   = "Password must be at least 6 characters.";
       errorDiv.style.display = "block";
       return;
     }
 
     if (password !== confirm) {
-      errorDiv.textContent = "Passwords do not match.";
+      errorDiv.textContent   = "Passwords do not match.";
       errorDiv.style.display = "block";
       return;
     }
 
-    // TODO: replace registerUser() with:
-    //   const res = await fetch('/api/auth/register', { method:'POST', body: JSON.stringify({email,password}) });
-    //   const data = await res.json();
-    //   if (!res.ok) { showError(data.message); return; }
-
+    // TODO: replace with POST /api/auth/register
     const result = registerUser(email, password);
 
     if (!result.success) {
-      errorDiv.textContent = result.message;
+      errorDiv.textContent   = result.message;
       errorDiv.style.display = "block";
       return;
     }
@@ -213,8 +201,32 @@ function proceedToCheckout() {
     return;
   }
 
-  localStorage.setItem("lastOrder", JSON.stringify(cart));
+  // Build the order object
+  const order = {
+    id:            "ord_" + Date.now(),
+    customerEmail: user.email,
+    date:          new Date().toLocaleDateString(),
+    total:         cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    status:        "pending",
+    items:         [...cart]
+  };
+
+  // 1. Save to per-customer list  →  customer dashboard reads this
+  const customerKey    = "rv_orders_" + user.email;
+  const customerOrders = JSON.parse(localStorage.getItem(customerKey)) || [];
+  customerOrders.push(order);
+  localStorage.setItem(customerKey, JSON.stringify(customerOrders));
+
+  // 2. Save to global admin list  →  admin dashboard reads this
+  //    NOTE: works only when admin & customer share the same browser (no backend yet).
+  //    TODO: replace both saves above with POST /api/orders
+  const globalOrders = JSON.parse(localStorage.getItem("rv_orders")) || [];
+  globalOrders.push(order);
+  localStorage.setItem("rv_orders", JSON.stringify(globalOrders));
+
+  // 3. Clear cart and any legacy lastOrder key
   localStorage.removeItem("cart");
+  localStorage.removeItem("lastOrder");
 
   alert("Order placed successfully!");
   window.location.href = "customer-dashboard.html";

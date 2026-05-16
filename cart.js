@@ -4,10 +4,10 @@ let cart = JSON.parse(localStorage.getItem("cart")) || [];
 // ======= Add to Cart Function =======
 function addToCart(button) {
   const product = {
-    id: button.dataset.id,
-    name: button.dataset.name,
-    price: Number(button.dataset.price),
-    image: button.dataset.image,
+    id:       button.dataset.id,
+    name:     button.dataset.name,
+    price:    Number(button.dataset.price),
+    image:    button.dataset.image,
     quantity: 1
   };
 
@@ -17,7 +17,7 @@ function addToCart(button) {
 
   localStorage.setItem("cart", JSON.stringify(cart));
   alert(`${product.name} added to cart`);
-  renderCart(); // update cart if on cart page
+  renderCart();
 }
 
 // ======= Render Cart =======
@@ -29,11 +29,18 @@ function renderCart() {
   cartItems.innerHTML = "";
   let total = 0;
 
-  if (cart.length === 0) {
-    cartItems.innerHTML = "<p>Your cart is empty.</p>";
-    cartTotal.innerText = "0";
-    return;
-  }
+ const emptyCart = document.getElementById("emptyCart");
+
+if (cart.length === 0) {
+  emptyCart.style.display = "block";
+  cartItems.style.display = "none";
+  cartTotal.innerText = "0";
+  return;
+} else {
+  emptyCart.style.display = "none";
+  cartItems.style.display = "block";
+}
+
 
   cart.forEach(item => {
     total += item.price * item.quantity;
@@ -59,12 +66,12 @@ function removeItem(id) {
   renderCart();
 }
 
+// NOTE: proceedToCheckout() lives in script.js — do not define it here.
+
 // ======= Initialize =======
 document.addEventListener("DOMContentLoaded", () => {
   renderCart();
 
-
-  // Bind Add-to-Cart buttons (if on index/product pages)
   document.querySelectorAll(".add-to-cart").forEach(btn => {
     btn.addEventListener("click", () => addToCart(btn));
   });

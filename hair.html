@@ -1,220 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROSE VITAL</title>
-    <link rel="icon" type="image/jpg" href="image/logo1.jpg">
-    <link rel="stylesheet" href="skincare.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hair - ROSE VITAL</title>
+    <link rel="icon" type="image/jpg" href="image/lo.jpg" />
+    <link rel="stylesheet" href="skincare.css" />
+  </head>
+  <body>
     <!--Header-->
-<header class="header">
-  <div class="header-container">
-    <!-- Logo -->
-    <div class="logo">
-      <a href="index.html">ROSE VITAL</a>
-    </div>
+    <header class="header">
+      <div class="header-container">
+        <!-- Logo -->
+        <div class="logo">
+          <a href="index.html">
+            <img src="image/lo.jpg" alt="ROSE VITAL Logo" class="logo-img" />
+            ROSE VITAL</a
+          >
+        </div>
 
-    <!-- Categories -->
-    <nav class="nav-categories">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="makeup.html">Makeup</a></li>
-        <li><a href="skincare.html">Skincare</a></li>
-        <li><a href="hair.html">Hair</a></li>
-        <li><a href="suncare.html">Suncare</a></li>
-        <li><a href="about.html">About Us</a></li>
-            <li><a id="dashboardLink" href="customer-dashboard.html" style="display:none;">Dashboard</a></li>
-          <li><a id="userDashboardLink" href="dashboard.html" style="display:none;">Dashboard</a></li>
+        <!-- Categories -->
+        <nav class="nav-categories">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="makeup.html">Makeup</a></li>
+            <li><a href="skincare.html">Skincare</a></li>
+            <li><a href="hair.html">Hair</a></li>
+            <li><a href="suncare.html">Suncare</a></li>
+            <li><a href="about.html">About Us</a></li>
 
-      </ul>
-    </nav>
+            <li>
+              <a
+                id="dashboardLink"
+                href="customer-dashboard.html"
+                style="display: none"
+                >Dashboard</a
+              >
+            </li>
+            <li>
+              <a
+                id="userDashboardLink"
+                href="dashboard.html"
+                style="display: none"
+                >Dashboard</a
+              >
+            </li>
+          </ul>
+        </nav>
 
-    <!-- Header links -->
-    <div class="header-links">
-      <a href="login.html">
-        <img src="image/login.jpg" alt="login" width="25">
-      </a>
-      <a href="cart.html">
-      <img src="image/cart.jpg" alt="cart" width="25">
-
-      </a>
-    </div>
-  </div>
-</header>
-<section class="hair">
-    <h2>Hair</h2>
-    <nav class="sub-categories">
-    <ul>
-        <li><a href="#" class="active" data-filter="all">All</a></li>
-        <li><a href="#" data-filter="treatment">Hair-treatment</a></li>
-        <li><a href="#" data-filter="styling">Styling</a></li>
-        <li><a href="#" data-filter="hair-device">Hair-device</a></li>
-
-    </ul>
-</nav>
-    <!--hairtreatments1-->
-    <div class="product-grid">
+        <!-- Header links -->
+        <div class="header-links">
+          <a href="login.html">
+            <img src="image/login.jpg" alt="login" width="25" />
+          </a>
+          <a href="cart.html">
+            <img src="image/cart.jpg" alt="cart" width="25" />
+          </a>
+        </div>
+      </div>
+    </header>
+    <section class="hair">
+      <h2>Hair</h2>
+      <nav class="sub-categories">
+        <ul>
+          <li><a href="#" class="active" data-filter="all">All</a></li>
+          <li><a href="#" data-filter="treatment">Hair-treatment</a></li>
+          <li><a href="#" data-filter="styling">Styling</a></li>
+          <li><a href="#" data-filter="hair-device">Hair-device</a></li>
+        </ul>
+      </nav>
+      <!--hairtreatments1-->
+      <div class="product-grid">
         <div class="product-card" data-category="treatment">
-            <img src="image/hairtreatment.jpg" alt="Product 7">
-            <h4>Dr.forhair Folligen Thickening Scalp Serum 50ml Set</h4>
-            <p>NRP 5,800</p>
-            <button class="add-to-cart" data-id="p400"
-        data-name="Dr.forhair Folligen Thickening Scalp Serum 50ml Set"
-        data-price="5800"
-        data-image="hairtreatment.jpg">Add to Cart</button>
-        </div>
-         <div class="product-card" data-category="treatment">
-            <img src="image/recently4.jpg" alt="Product 7">
-            <h4>unove</h4>
-            <p>NRP 9,800</p>
-            <button class="add-to-cart" data-id="p401"
-        data-name="unove"
-        data-price="9800"
-        data-image="recently4.jpg">Add to Cart</button>
+          <img src="image/hairtreatment.jpg" alt="Product 1" />
+          <h4>Dr.forhair Folligen Thickening Scalp Serum 50ml Set</h4>
+          <p>NRP 5,800</p>
+          <button
+            class="add-to-cart"
+            data-id="p400"
+            data-name="Dr.forhair Folligen Thickening Scalp Serum 50ml Set"
+            data-price="5800"
+            data-image="hairtreatment.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
 
-         <div class="product-card" data-category="treatment">
-            <img src="image/hairtreatment1.jpg" alt="Product 3">
-            <h4>Dr.forhair Folligen Thickening Scalp Serum 50ml Set</h4>
-            <p>NRP 2,590</p>
-            <button class="add-to-cart" data-id="p402"
-        data-name="Dr.forhair Folligen Thickening Scalp Serum 50ml Set"
-        data-price="2590"
-        data-image="hairtreatment1.jpg">Add to Cart</button>
+        <div class="product-card" data-category="treatment">
+          <img src="image/recently4.jpg" alt="Product 2" />
+          <h4>unove</h4>
+          <p>NRP 9,800</p>
+          <button
+            class="add-to-cart"
+            data-id="p401"
+            data-name="unove"
+            data-price="9800"
+            data-image="recently4.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
-       
-         <div class="product-card" data-category="treatment">
-            <img src="image/recently1.jpg" alt="Product 5">
-            <h4>vivelab</h4>
-            <p>NRP 5,060</p>
-            <button class="add-to-cart" data-id="p403"
-        data-name="vivelab"
-        data-price="5060"
-        data-image="recently1.jpg">Add to Cart</button>
+
+        <div class="product-card" data-category="treatment">
+          <img src="image/hairtreatment1.jpg" alt="Product 3" />
+          <h4>Dr.forhair Folligen Thickening Scalp Serum 50ml Set</h4>
+          <p>NRP 2,590</p>
+          <button
+            class="add-to-cart"
+            data-id="p402"
+            data-name="Dr.forhair Folligen Thickening Scalp Serum 50ml Set"
+            data-price="2590"
+            data-image="hairtreatment1.jpg"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="product-card" data-category="treatment">
+          <img src="image/recently1.jpg" alt="Product 4" />
+          <h4>vivelab</h4>
+          <p>NRP 5,060</p>
+          <button
+            class="add-to-cart"
+            data-id="p403"
+            data-name="vivelab"
+            data-price="5060"
+            data-image="recently1.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
         <!--styling-->
         <div class="product-card" data-category="styling">
-            <img src="image/hair1.jpg" alt="Product 4">
-            <h4>Mise-en-scene Curling Essence 2X Natural Curl 230mL</h4>
-            <p>NRP 2,990</p>
-            <button class="add-to-cart" data-id="p404"
-        data-name="Mise-en-scene Curling Essence 2X Natural Curl 230mL"
-        data-price="2990"
-        data-image="hair1.jpg">Add to Cart</button>
-        </div>
-         <div class="product-card" data-category="styling">
-            <img src="image/hair2.jpg" alt="Product 4">
-            <h4>Fillimilli Scrunchie (Black/Purple)</h4>
-            <p>NRP 1,000</p>
-            <button class="add-to-cart" data-id="p405"
-        data-name="Fillimilli Scrunchie (Black/Purple)"
-        data-price="1000"
-        data-image="hair2.jpg">Add to Cart</button>
-        </div>
-         <div class="product-card" data-category="styling">
-            <img src="image/hair3.jpg" alt="Product 4">
-            <h4>BRITISH M Hot Curling Ceramic Brush</h4>
-            <p>NRP 3,000</p>
-            <button class="add-to-cart" data-id="p406"
-        data-name="BRITISH M Hot Curling Ceramic Brush"
-        data-price="3000"
-        data-image="hair3.jpg">Add to Cart</button>
+          <img src="image/hair1.jpg" alt="Product 5" />
+          <h4>Mise-en-scene Curling Essence 2X Natural Curl 230mL</h4>
+          <p>NRP 2,990</p>
+          <button
+            class="add-to-cart"
+            data-id="p404"
+            data-name="Mise-en-scene Curling Essence 2X Natural Curl 230mL"
+            data-price="2990"
+            data-image="hair1.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
         <div class="product-card" data-category="styling">
-            <img src="image/hair4.jpg" alt="Product 4">
-            <h4>DALEAF Glam Dual Fix Hair Mascara 10ml Set</h4>
-            <p>NRP 3,000</p>
-            <button class="add-to-cart" data-id="p407"
-        data-name="DALEAF Glam Dual Fix Hair Mascara 10ml Set"
-        data-price="3000"
-        data-image="hair4.jpg">Add to Cart</button>
+          <img src="image/hair2.jpg" alt="Product 6" />
+          <h4>Fillimilli Scrunchie (Black/Purple)</h4>
+          <p>NRP 1,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p405"
+            data-name="Fillimilli Scrunchie (Black/Purple)"
+            data-price="1000"
+            data-image="hair2.jpg"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="product-card" data-category="styling">
+          <img src="image/hair3.jpg" alt="Product 7" />
+          <h4>BRITISH M Hot Curling Ceramic Brush</h4>
+          <p>NRP 3,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p406"
+            data-name="BRITISH M Hot Curling Ceramic Brush"
+            data-price="3000"
+            data-image="hair3.jpg"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="product-card" data-category="styling">
+          <img src="image/hair4.jpg" alt="Product 8" />
+          <h4>DALEAF Glam Dual Fix Hair Mascara 10ml Set</h4>
+          <p>NRP 3,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p407"
+            data-name="DALEAF Glam Dual Fix Hair Mascara 10ml Set"
+            data-price="3000"
+            data-image="hair4.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
         <!--Device-->
         <div class="product-card" data-category="hair-device">
-            <img src="image/hairdevice.jpg" alt="Product 4">
-            <h4>vodana Glam Wave Curling Iron FV 36mm</h4>
-            <p>NRP 8,000</p>
-            <button class="add-to-cart" data-id="p408"
-        data-name="vodana Glam Wave Curling Iron FV 36mm"
-        data-price="8000"
-        data-image="hairdevice.jpg">Add to Cart</button>
+          <img src="image/hairdevice.jpg" alt="Product 9" />
+          <h4>vodana Glam Wave Curling Iron FV 36mm</h4>
+          <p>NRP 8,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p408"
+            data-name="vodana Glam Wave Curling Iron FV 36mm"
+            data-price="8000"
+            data-image="hairdevice.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
         <div class="product-card" data-category="hair-device">
-            <img src="image/hairdevice1.jpg" alt="Product 4">
-            <h4>vodana Soft Bar Flat Iron #White Gray</h4>
-            <p>NRP 8,000</p>
-            <button class="add-to-cart" data-id="p409"
-        data-name="vodana Soft Bar Flat Iron #White Gray"
-        data-price="8000"
-        data-image="hairdevice1.jpg">Add to Cart</button>
+          <img src="image/hairdevice1.jpg" alt="Product 10" />
+          <h4>vodana Soft Bar Flat Iron #White Gray</h4>
+          <p>NRP 8,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p409"
+            data-name="vodana Soft Bar Flat Iron #White Gray"
+            data-price="8000"
+            data-image="hairdevice1.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
         <div class="product-card" data-category="hair-device">
-            <img src="image/hairdevice2.jpg" alt="Product 4">
-            <h4>vodana Glam Wave Curling Iron FV 40mm</h4>
-            <p>NRP 8,000</p>
-            <button class="add-to-cart" data-id="p410"
-        data-name="vodana Glam Wave Curling Iron FV 40mm"
-        data-price="8000"
-        data-image="hairdevice2.jpg">Add to Cart</button>
+          <img src="image/hairdevice2.jpg" alt="Product 11" />
+          <h4>vodana Glam Wave Curling Iron FV 40mm</h4>
+          <p>NRP 8,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p410"
+            data-name="vodana Glam Wave Curling Iron FV 40mm"
+            data-price="8000"
+            data-image="hairdevice2.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
-          <div class="product-card" data-category="hair-device">
-            <img src="image/hairdevice3.jpg" alt="Product 4">
-            <h4>vodana Soft Bar Flat Iron</h4>
-            <p>NRP 9,000</p>
-            <button class="add-to-cart" data-id="p411"
-        data-name="vodana Soft Bar Flat Iron"
-        data-price="9000"
-        data-image="hairdevice3.jpg">Add to Cart</button>
+        <div class="product-card" data-category="hair-device">
+          <img src="image/hairdevice3.jpg" alt="Product 12" />
+          <h4>vodana Soft Bar Flat Iron</h4>
+          <p>NRP 9,000</p>
+          <button
+            class="add-to-cart"
+            data-id="p411"
+            data-name="vodana Soft Bar Flat Iron"
+            data-price="9000"
+            data-image="hairdevice3.jpg"
+          >
+            Add to Cart
+          </button>
         </div>
+      </div>
+    </section>
 
-    </div>
-</section>
-
-<!--Footer-->
-<footer class="footer">
-   <div class="footer-container">
-
+    <!--Footer-->
+    <footer class="footer">
+      <div class="footer-container">
         <div class="footer-box">
-            <a href="index.html" class="brand-logo">ROSE VITAL</a><br><br>
-            <p>
-                Premium beauty and skincare products designed to enhance your natural glow.
-                A modern beauty shopping experience.
-            </p>
-        </div>
-
-        <div class="footer-box">
-            <h3>Categories</h3>
-            <p>Makeup</p>
-            <p>Skincare</p>
-            <p>Hair</p>
-            <p>Suncare</p>
-        </div>
-
-        <div class="footer-box">
-            <h3>Why Choose Us</h3>
-            <p>✔ Cruelty-Free Products</p>
-            <p>✔ Dermatologist Tested</p>
-            <p>✔ Quality Assured</p>
+          <a href="index.html" class="brand-logo">
+            <img src="image/lo.jpg" alt="ROSE VITAL Logo" class="logo-img" />
+            ROSE VITAL</a><br>
+          <p>
+            Premium beauty and skincare products designed to enhance your
+            natural glow. A modern beauty shopping experience.
+          </p>
         </div>
 
         <div class="footer-box">
-            <h3>Contact</h3>
-            <p>Email: support@rosevital.com</p>
-            <p>Phone: +977-9800000000</p>
+          <h3>Categories</h3>
+          <p>Makeup</p>
+          <p>Skincare</p>
+          <p>Hair</p>
+          <p>Suncare</p>
         </div>
 
-    </div>
+        <div class="footer-box">
+          <h3>Why Choose Us</h3>
+          <p>✔ Cruelty-Free Products</p>
+          <p>✔ Dermatologist Tested</p>
+          <p>✔ Quality Assured</p>
+        </div>
 
-    <div class="footer-bottom">
-        © 2026 ROSE VITAL. Project Website.
-    </div>
-</footer>
-<script src="cart.js" defer></script>
- <script src="skincare.js" defer></script>
-  <script src="script.js" defer></script> 
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>Email: support@rosevital.com</p>
+          <p>Phone: +977-9800000000</p>
+        </div>
+      </div>
 
-</body>
-
+      <div class="footer-bottom">© 2026 ROSE VITAL. Project Website.</div>
+    </footer>
+    <script src="cart.js" defer></script>
+    <script src="skincare.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
 </html>

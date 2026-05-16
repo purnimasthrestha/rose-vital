@@ -1,215 +1,263 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Dashboard - ROSE VITAL</title>
-  <link rel="icon" type="image/jpg" href="image/logo1.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="customer-dashboard.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard - ROSE VITAL</title>
+    <link rel="icon" type="image/jpg" href="image/lo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="customer-dashboard.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <a href="index.html">
+            <img src="image/lo.jpg" alt="ROSE VITAL Logo" class="logo-img" />
+            ROSE VITAL</a
+          >
+        </div>
+        <nav class="nav-categories">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="makeup.html">Makeup</a></li>
+            <li><a href="skincare.html">Skincare</a></li>
+            <li><a href="hair.html">Hair</a></li>
+            <li><a href="suncare.html">Suncare</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li>
+              <a
+                id="dashboardLink"
+                href="customer-dashboard.html"
+                style="display: none"
+                >Dashboard</a
+              >
+            </li>
+            <li>
+              <a
+                id="userDashboardLink"
+                href="dashboard.html"
+                style="display: none"
+                >Dashboard</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="header-links">
+          <a href="login.html"
+            ><img src="image/login.jpg" alt="login" width="25"
+          /></a>
+          <a href="cart.html"
+            ><img src="image/cart.jpg" alt="cart" width="25"
+          /></a>
+        </div>
+      </div>
+    </header>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="header-container">
-    <div class="logo"><a href="index.html">ROSE VITAL</a></div>
-    <nav class="nav-categories">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="makeup.html">Makeup</a></li>
-        <li><a href="skincare.html">Skincare</a></li>
-        <li><a href="hair.html">Hair</a></li>
-        <li><a href="suncare.html">Suncare</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a id="dashboardLink" href="customer-dashboard.html" style="display:none;">Dashboard</a></li>
-        <li><a id="userDashboardLink" href="dashboard.html" style="display:none;">Dashboard</a></li>
-      </ul>
-    </nav>
-    <div class="header-links">
-      <a href="login.html"><img src="image/login.jpg" alt="login" width="25"></a>
-      <a href="cart.html"><img src="image/cart.jpg" alt="cart" width="25"></a>
-    </div>
-  </div>
-</header>
-
-<!-- DASHBOARD HERO STRIP -->
-<div class="dash-hero">
-  <div class="dash-hero-inner">
-    <div class="dash-hero-text">
-      <p class="dash-greeting">Welcome back,</p>
-      <h1 class="dash-name" id="heroEmail">—</h1>
-    </div>
-    <div class="dash-hero-tabs">
-      <button class="tab-btn active" data-tab="orders">My Orders</button>
-      <button class="tab-btn" data-tab="profile">Edit Profile</button>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN DASHBOARD -->
-<div class="dashboard-wrap">
-
-  <!-- STAT CARDS -->
-  <div class="stat-row">
-    <div class="stat-card">
-      <span class="stat-label">Total Orders</span>
-      <span class="stat-value" id="statOrders">0</span>
-    </div>
-    <div class="stat-card accent">
-      <span class="stat-label">Total Spent</span>
-      <span class="stat-value" id="statSpent">Rs. 0</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-label">Account Status</span>
-      <span class="stat-value status-active">Active</span>
-    </div>
-  </div>
-
-  <!-- TAB PANELS -->
-
-  <!-- ORDERS TAB -->
-  <div class="tab-panel active" id="tab-orders">
-    <div class="panel-header">
-      <h2>Order History</h2>
-      <a href="index.html" class="shop-btn">+ Shop More</a>
+    <!-- DASHBOARD HERO STRIP -->
+    <div class="dash-hero">
+      <div class="dash-hero-inner">
+        <div class="dash-hero-text">
+          <p class="dash-greeting">Welcome back,</p>
+          <h1 class="dash-name" id="heroEmail">—</h1>
+        </div>
+        <div class="dash-hero-tabs">
+          <button class="tab-btn active" data-tab="orders">My Orders</button>
+          <button class="tab-btn" data-tab="profile">Edit Profile</button>
+        </div>
+      </div>
     </div>
 
-    <div id="orderHistory" class="order-list">
-      <!-- filled by JS -->
-    </div>
-  </div>
+    <!-- MAIN DASHBOARD -->
+    <div class="dashboard-wrap">
+      <!-- STAT CARDS -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <span class="stat-label">Total Orders</span>
+          <span class="stat-value" id="statOrders">0</span>
+        </div>
+        <div class="stat-card accent">
+          <span class="stat-label">Total Spent</span>
+          <span class="stat-value" id="statSpent">Rs. 0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Account Status</span>
+          <span class="stat-value status-active">Active</span>
+        </div>
+      </div>
 
-  <!-- PROFILE TAB -->
-  <div class="tab-panel" id="tab-profile">
-    <div class="panel-header">
-      <h2>Edit Profile</h2>
-    </div>
+      <!-- TAB PANELS -->
 
-    <div class="profile-form-wrap">
-      <form id="profileForm" class="profile-form">
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="profileName">Display Name</label>
-            <input type="text" id="profileName" placeholder="Your name">
-          </div>
-          <div class="form-group">
-            <label for="profileEmail">Email Address</label>
-            <input type="email" id="profileEmail" placeholder="your@email.com">
-          </div>
+      <!-- ORDERS TAB -->
+      <div class="tab-panel active" id="tab-orders">
+        <div class="panel-header">
+          <h2>Order History</h2>
+          <a href="index.html" class="shop-btn">+ Shop More</a>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="profilePhone">Phone Number</label>
-            <input type="text" id="profilePhone" placeholder="+977-98XXXXXXXX">
-          </div>
-          <div class="form-group">
-            <label for="profileCity">City</label>
-            <input type="text" id="profileCity" placeholder="Kathmandu">
-          </div>
+        <div id="orderHistory" class="order-list">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div class="tab-panel" id="tab-profile">
+        <div class="panel-header">
+          <h2>Edit Profile</h2>
         </div>
 
-        <div id="profileMsg" class="profile-msg" style="display:none;"></div>
-        <button type="submit" class="save-btn">Save Changes</button>
-      </form>
+        <div class="profile-form-wrap">
+          <form id="profileForm" class="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profileName">Display Name</label>
+                <input type="text" id="profileName" placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="profileEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="profileEmail"
+                  placeholder="your@email.com"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profilePhone">Phone Number</label>
+                <input
+                  type="text"
+                  id="profilePhone"
+                  placeholder="+977-98XXXXXXXX"
+                />
+              </div>
+              <div class="form-group">
+                <label for="profileCity">City</label>
+                <input type="text" id="profileCity" placeholder="Kathmandu" />
+              </div>
+            </div>
+
+            <div
+              id="profileMsg"
+              class="profile-msg"
+              style="display: none"
+            ></div>
+            <button type="submit" class="save-btn">Save Changes</button>
+          </form>
+        </div>
+      </div>
     </div>
-  </div>
 
-</div>
-
-<!-- SIDEBAR QUICK ACTIONS -->
-<div class="quick-actions-bar">
-  <a href="cart.html" class="qa-btn">🛒 My Cart</a>
-  <a href="index.html" class="qa-btn">🛍 Shop</a>
-  <button id="logoutBtn" class="qa-btn danger">↩ Logout</button>
-</div>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-container">
-    <div class="footer-box">
-      <a href="index.html" class="brand-logo">ROSE VITAL</a><br><br>
-      <p>Premium beauty and skincare products designed to enhance your natural glow.</p>
+    <!-- SIDEBAR QUICK ACTIONS -->
+    <div class="quick-actions-bar">
+      <a href="cart.html" class="qa-btn">🛒 My Cart</a>
+      <a href="index.html" class="qa-btn">🛍 Shop</a>
+      <button id="logoutBtn" class="qa-btn danger">↩ Logout</button>
     </div>
-    <div class="footer-box">
-      <h3>Categories</h3>
-      <p>Makeup</p><p>Skincare</p><p>Hair</p><p>Suncare</p>
-    </div>
-    <div class="footer-box">
-      <h3>Why Choose Us</h3>
-      <p>✔ Cruelty-Free Products</p>
-      <p>✔ Dermatologist Tested</p>
-      <p>✔ Quality Assured</p>
-    </div>
-    <div class="footer-box">
-      <h3>Contact</h3>
-      <p>Email: support@rosevital.com</p>
-      <p>Phone: +977-9800000000</p>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 ROSE VITAL. Project Website.</div>
-</footer>
 
-<script src="cart.js" defer></script>
-<script src="script.js" defer></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
+    <script src="cart.js" defer></script>
+    <script src="script.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // ── Auth guard ──────────────────────────────────────────────
+        const user = JSON.parse(localStorage.getItem("loggedInUser"));
+        if (!user) {
+          window.location.href = "login.html";
+          return;
+        }
 
-  // ── Auth guard ──────────────────────────────────────────
-  const user = JSON.parse(localStorage.getItem("loggedInUser"));
-  if (!user) { window.location.href = "login.html"; return; }
+        // ── Hero email ──────────────────────────────────────────────
+        document.getElementById("heroEmail").textContent = user.email;
 
-  // ── Hero email ──────────────────────────────────────────
-  document.getElementById("heroEmail").textContent = user.email;
+        // ── Load profile ────────────────────────────────────────────
+        const profile =
+          JSON.parse(localStorage.getItem("rv_profile_" + user.email)) || {};
+        document.getElementById("profileName").value = profile.name || "";
+        document.getElementById("profileEmail").value =
+          profile.email || user.email;
+        document.getElementById("profilePhone").value = profile.phone || "";
+        document.getElementById("profileCity").value = profile.city || "";
 
-  // ── Load profile from localStorage ─────────────────────
-  const profile = JSON.parse(localStorage.getItem("rv_profile_" + user.email)) || {};
-  document.getElementById("profileName").value  = profile.name  || "";
-  document.getElementById("profileEmail").value = profile.email || user.email;
-  document.getElementById("profilePhone").value = profile.phone || "";
-  document.getElementById("profileCity").value  = profile.city  || "";
+        // ── Load per-customer orders ─────────────────────────────────
+        const allOrders =
+          JSON.parse(localStorage.getItem("rv_orders_" + user.email)) || [];
 
-  // ── Load ALL orders ─────────────────────────────────────
-  // Orders are stored as an array under "rv_orders_<email>"
-  // Each checkout appends to this array.
-  const allOrders = JSON.parse(localStorage.getItem("rv_orders_" + user.email)) || [];
+        // ── Absorb any pending lastOrder from checkout ───────────────
+        // FIX: ensure every absorbed order is also written to the global
+        //      "rv_orders" key so the admin dashboard can see it.
+        const lastOrder = JSON.parse(localStorage.getItem("lastOrder"));
+        if (lastOrder && lastOrder.length > 0) {
+          const newOrder = {
+            id: "ord_" + Date.now(),
+            customerEmail: user.email,
+            date: new Date().toLocaleDateString(),
+            total: lastOrder.reduce(
+              (sum, item) => sum + item.price * item.quantity,
+              0,
+            ),
+            status: "pending",
+            items: lastOrder,
+          };
 
-  // Also absorb any pending "lastOrder" (placed before this system existed)
-  const lastOrder = JSON.parse(localStorage.getItem("lastOrder"));
-  if (lastOrder && lastOrder.length > 0) {
-    allOrders.push({ date: new Date().toLocaleDateString(), items: lastOrder });
-    localStorage.setItem("rv_orders_" + user.email, JSON.stringify(allOrders));
-    localStorage.removeItem("lastOrder");
-  }
+          // Save to per-customer list
+          allOrders.push(newOrder);
+          localStorage.setItem(
+            "rv_orders_" + user.email,
+            JSON.stringify(allOrders),
+          );
 
-  // ── Stats ───────────────────────────────────────────────
-  let totalSpent = 0;
-  allOrders.forEach(order => {
-    order.items.forEach(item => { totalSpent += item.price * item.quantity; });
-  });
+          // FIX: Save to global admin list — de-duplicate by order id
+          const globalOrders =
+            JSON.parse(localStorage.getItem("rv_orders")) || [];
+          const alreadySaved = globalOrders.some((o) => o.id === newOrder.id);
+          if (!alreadySaved) {
+            globalOrders.push(newOrder);
+            localStorage.setItem("rv_orders", JSON.stringify(globalOrders));
+          }
 
-  document.getElementById("statOrders").textContent = allOrders.length;
-  document.getElementById("statSpent").textContent  = "Rs. " + totalSpent.toLocaleString();
+          // Clear the pending cart order
+          localStorage.removeItem("lastOrder");
+        }
 
-  // ── Render orders ───────────────────────────────────────
-  const orderList = document.getElementById("orderHistory");
-  if (allOrders.length === 0) {
-    orderList.innerHTML = `
+        // ── Stats ────────────────────────────────────────────────────
+        let totalSpent = 0;
+        allOrders.forEach((order) => {
+          order.items.forEach((item) => {
+            totalSpent += item.price * item.quantity;
+          });
+        });
+
+        document.getElementById("statOrders").textContent = allOrders.length;
+        document.getElementById("statSpent").textContent =
+          "Rs. " + totalSpent.toLocaleString();
+
+        // ── Render orders ─────────────────────────────────────────────
+        const orderList = document.getElementById("orderHistory");
+
+        if (allOrders.length === 0) {
+          orderList.innerHTML = `
       <div class="empty-orders">
         <p>You haven't placed any orders yet.</p>
         <a href="index.html" class="shop-btn">Start Shopping</a>
       </div>`;
-  } else {
-    // Newest first
-    [...allOrders].reverse().forEach((order, i) => {
-      const orderNum = allOrders.length - i;
-      let orderTotal = 0;
-      order.items.forEach(item => { orderTotal += item.price * item.quantity; });
+        } else {
+          // Newest first
+          [...allOrders].reverse().forEach((order, i) => {
+            const orderNum = allOrders.length - i;
+            let orderTotal = 0;
+            order.items.forEach((item) => {
+              orderTotal += item.price * item.quantity;
+            });
 
-      const itemsHTML = order.items.map(item => `
+            const itemsHTML = order.items
+              .map(
+                (item) => `
         <div class="order-item-row">
           <img src="image/${item.image}" alt="${item.name}" class="order-thumb">
           <div class="order-item-info">
@@ -217,9 +265,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="order-item-qty">× ${item.quantity}</span>
           </div>
           <span class="order-item-price">Rs. ${(item.price * item.quantity).toLocaleString()}</span>
-        </div>`).join("");
+        </div>`,
+              )
+              .join("");
 
-      orderList.innerHTML += `
+            orderList.innerHTML += `
         <div class="order-card">
           <div class="order-card-header">
             <div>
@@ -230,43 +280,55 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="order-items">${itemsHTML}</div>
         </div>`;
-    });
-  }
+          });
+        }
 
-  // ── Tab switching ───────────────────────────────────────
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-    });
-  });
+        // ── Tab switching ─────────────────────────────────────────────
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".tab-btn")
+              .forEach((b) => b.classList.remove("active"));
+            document
+              .querySelectorAll(".tab-panel")
+              .forEach((p) => p.classList.remove("active"));
+            btn.classList.add("active");
+            document
+              .getElementById("tab-" + btn.dataset.tab)
+              .classList.add("active");
+          });
+        });
 
-  // ── Profile save ────────────────────────────────────────
-  document.getElementById("profileForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const updated = {
-      name:  document.getElementById("profileName").value.trim(),
-      email: document.getElementById("profileEmail").value.trim(),
-      phone: document.getElementById("profilePhone").value.trim(),
-      city:  document.getElementById("profileCity").value.trim(),
-    };
-    localStorage.setItem("rv_profile_" + user.email, JSON.stringify(updated));
-    const msg = document.getElementById("profileMsg");
-    msg.textContent = "✔ Profile saved successfully!";
-    msg.style.display = "block";
-    setTimeout(() => { msg.style.display = "none"; }, 3000);
-  });
+        // ── Profile save ──────────────────────────────────────────────
+        document
+          .getElementById("profileForm")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const updated = {
+              name: document.getElementById("profileName").value.trim(),
+              email: document.getElementById("profileEmail").value.trim(),
+              phone: document.getElementById("profilePhone").value.trim(),
+              city: document.getElementById("profileCity").value.trim(),
+            };
+            localStorage.setItem(
+              "rv_profile_" + user.email,
+              JSON.stringify(updated),
+            );
+            const msg = document.getElementById("profileMsg");
+            msg.textContent = "✔ Profile saved successfully!";
+            msg.style.display = "block";
+            setTimeout(() => {
+              msg.style.display = "none";
+            }, 3000);
+          });
 
-  // ── Logout ──────────────────────────────────────────────
-  document.getElementById("logoutBtn").onclick = () => {
-    localStorage.removeItem("loggedInUser");
-    localStorage.removeItem("cart");
-    window.location.href = "index.html";
-  };
-});
-</script>
-
-</body>
+        // ── Logout ────────────────────────────────────────────────────
+        document.getElementById("logoutBtn").onclick = () => {
+          localStorage.removeItem("loggedInUser");
+          localStorage.removeItem("cart");
+          window.location.href = "index.html";
+        };
+      });
+    </script>
+  </body>
 </html>
